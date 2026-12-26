@@ -38,16 +38,19 @@
 - Unduhan dengan kecepatan asli, sisa waktu, jeda, lanjutkan, dan folder pilihan sendiri
 - Unduh media untuk berkas video dan audio langsung serta HLS (bukan YouTube atau media ber-DRM)
 - DNS terenkripsi: Google, Cloudflare, Quad9, AdGuard, OpenDNS, CleanBrowsing, atau server sendiri
-- Pemblokiran iklan dan pelacak yang umum, plus iklan YouTube dan Spotify
+- Pemblokir iklan dan pelacak dari [EasyList dan EasyPrivacy](https://easylist.to/), plus iklan YouTube dan Spotify. Tab pop-up dan halaman penipuan yang dikenal juga dicegah
 - Terjemahan halaman langsung di tempat, ke 22 bahasa (`Alt+T`)
 - Ekstensi dari Chrome Web Store, berkas `.crx`, atau folder
 - Zoom per situs, dan pilihan menggelapkan situs yang tidak punya mode gelap
 - Mode warna AMOLED, tampilan ringkas, ukuran tampilan 90% sampai 150%, serta toolbar dan halaman awal yang bisa diatur
 - Daftar situs yang tidak pernah ditidurkan
-- Profil, grup tab, tab tersemat, dan tab vertikal dengan mode ringkas
+- Profil, grup tab, tab tersemat, dan tab vertikal yang terbuka saat disentuh kursor
 - Impor kata sandi dari berkas CSV
+- Sinkron bookmark, riwayat, dan pengaturan lewat Google Drive milikmu (opsional)
+- Notifikasi situs di Windows, untuk situs yang kamu izinkan
+- Pintasan yang bisa diubah dan mesin pencari sendiri
 - Folder bookmark, serta impor dan ekspor bookmark
-- Bahasa Indonesia, English, Español, 中文, العربية (tampilan kanan ke kiri), dan Tiếng Việt
+- Bahasa Indonesia, English, Español, 中文, العربية (tampilan kanan ke kiri), Tiếng Việt, dan Русский
 - Bookmark, riwayat, jendela privat, zoom, cetak, cari di halaman, dan pemulihan sesi
 
 ![Pengaturan tema Madify](images/themes.png)
@@ -95,7 +98,7 @@ Belum tersedia. Versi [Linux](https://github.com/madriztra/Madify/issues/1) dire
 
 ## Privasi
 
-Bookmark, riwayat, dan pengaturan tetap di komputermu. Madify tidak punya server sendiri dan tidak mengumpulkan data pemakaian. Saat kamu menerjemahkan halaman atau teks pilihan, teksnya dikirim ke Google Translate. Baca [kebijakan privasi](https://getmadify.github.io/privacy.html).
+Bookmark, riwayat, dan pengaturan tetap di komputermu, kecuali kamu menyalakan sinkron, yang menyimpan salinannya di Google Drive milikmu. Madify tidak mengumpulkan data pemakaian. Satu-satunya server Madify hanya mengurus login Google dan sinkron, dan tidak menerima kata sandi, bookmark, atau riwayatmu. Saat kamu menerjemahkan halaman atau teks pilihan, teksnya dikirim ke Google Translate. Baca [kebijakan privasi](https://getmadify.github.io/privacy.html).
 
 ## Masukan
 

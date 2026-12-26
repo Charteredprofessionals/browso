@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.2.3 (2026-12-27)
+
+**New**
+
+- **Stronger ad blocker**, built from EasyList and EasyPrivacy. It also stops pop-up tabs and known scam pages. (#63)
+- **Google sign-in and sync** now work in the public builds. Sync is optional and copies bookmarks, history, and settings to a private Madify area of your own Google Drive. (#49)
+- **Website notifications appear in Windows**, for sites you allow, along with finished downloads and new versions. They arrive while Madify is open.
+- **New Settings layout** with a search box, and a more compact menu.
+- **Vertical tabs open on hover.** Move the cursor to the left edge, or keep the panel always open.
+- **Change keyboard shortcuts** in **Settings → Shortcuts**. (#41, #61)
+- **Your own search engines**, added by search address. (#67)
+- **Addresses complete while you type**, from bookmarks and sites you visited. (#68)
+- **Save a page** with `Ctrl+S`. (#70)
+- **Translate selected text** from the right-click menu.
+- **Tab menu**: close tabs to the left or right, and reopen a closed tab. (#66)
+- **Bookmarks page**: a search box, a scroll bar, and `Page Up`, `Page Down`, `Home`, and `End`. (#60)
+- **Blank wallpaper** for the start page. (#57)
+- **Russian**, contributed by [@Voinorovskii](https://github.com/Voinorovskii).
+
+**Changed**
+
+- Downloads now go to `Downloads\Madify Downloads` unless you choose another folder.
+- The right-click menu on pages and the Inspect panel now match Madify's look.
+- **Darken websites** leaves sites alone when they already have a dark mode. (#38)
+
+**Fixed**
+
+- Middle-clicked links open in a background tab. (#62)
+- Madify starts and draws faster with thousands of bookmarks. (#65)
+- Pinned tabs no longer move when you click another tab. (#69)
+- User scripts, such as those from Tampermonkey, start earlier while a page loads. (#59)
+- Downloads with a very long address no longer stop without a message when **Ask where to save each file** is on. (#56)
+- Files that were moved or deleted are marked on the Downloads page. (#56)
+
 ## 1.2.2 (2026-12-25)
 
 **New**

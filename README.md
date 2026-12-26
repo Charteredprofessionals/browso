@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/madriztra/Madify/releases/latest"><img src="https://img.shields.io/github/v/release/madriztra/Madify?color=e02a55&label=version" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ff7a2f" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/installer-2.1%20MB-ffa63a" alt="Installer size 2.1 MB">
+  <img src="https://img.shields.io/badge/installer-4.2%20MB-ffa63a" alt="Installer size 4.2 MB">
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Why Madify
 
-The whole app, from tabs to settings, is native Rust, about 1.6 MB. Web pages are rendered by Microsoft's WebView2 (Chromium), which Windows 11 already includes, so sites work the way you expect. The web engine only starts when you open a website.
+The whole app, from tabs to settings, is native Rust, about 3.6 MB. Nearly half of that is the ad blocker lists. Web pages are rendered by Microsoft's WebView2 (Chromium), which Windows 11 already includes, so sites work the way you expect. The web engine only starts when you open a website.
 
 ## Built with
 
@@ -51,15 +51,18 @@ The whole app, from tabs to settings, is native Rust, about 1.6 MB. Web pages ar
 - **Downloads** with real speed, time left, pause, resume, and a folder of your choice
 - **Media downloads** for direct video and audio files and HLS streams (not YouTube or DRM-protected media)
 - **Encrypted DNS**: Google, Cloudflare, Quad9, AdGuard, OpenDNS, CleanBrowsing, or your own server
-- **Ad and tracker blocking** for common ad networks and trackers, plus YouTube and Spotify ads
+- **Ad and tracker blocking** built from [EasyList and EasyPrivacy](https://easylist.to/), plus YouTube and Spotify ads. Pop-up tabs and known scam pages are stopped too
 - **Page translation** right in place, in 22 languages
 - **Extensions** from the Chrome Web Store, a `.crx` file, or a folder
-- **Profiles**, tab groups, pinned tabs, and vertical tabs, with a compact mode
+- **Profiles**, tab groups, pinned tabs, and vertical tabs that open on hover
 - **Customizable toolbar and start page**, a compact layout, and an interface size from 90% to 150%
 - **Sites that never sleep**, for music, chat, and long-running pages
 - **Password import** from a CSV file
+- **Optional sync** of bookmarks, history, and settings through your own Google Drive
+- **Website notifications** in Windows, for sites you allow
+- **Shortcuts you can change**, and your own search engines
 - **Bookmark folders** you can drag into order, with import from other browsers and export
-- **Six languages:** English, Indonesia, Español, 中文, العربية (with a right-to-left layout), Tiếng Việt
+- **Seven languages:** English, Indonesia, Español, 中文, العربية (with a right-to-left layout), Tiếng Việt, Русский
 - **Zoom for each site**, and an option to darken sites without a dark mode
 - Bookmarks, history, private windows, print, find in page, and session restore
 - Update notices inside the browser, checked against the release's SHA-256 before installing
@@ -128,12 +131,15 @@ To remove Madify, open **Settings → Apps → Installed apps** in Windows. Your
 | `Ctrl+D` / `Ctrl+Shift+O` | Bookmark this page / all bookmarks |
 | `Ctrl+H` / `Ctrl+J` | History / downloads |
 | `Ctrl+F` | Find in page |
+| `Ctrl+S` | Save page |
 | `Alt+T` | Translate this page, or show the original |
 | `F11`, then `F11` or `Esc` | Enter and leave full screen |
 
+You can change most of these in **Settings → Shortcuts**.
+
 ## Privacy
 
-Bookmarks, history, and settings stay on your computer. Madify has no server of its own and collects no usage data. It contacts GitHub to look for new versions, and you can turn that off in **Settings → About**. When you translate a page or selected text, that text is sent to Google Translate. The WebView2 engine is made by Microsoft and follows Microsoft's own privacy terms. Read the full [privacy policy](https://getmadify.github.io/privacy.html).
+Bookmarks, history, and settings stay on your computer unless you turn on sync, which keeps a copy in your own Google Drive. Madify collects no usage data. Its only server handles Google sign-in and sync, and never receives your password, bookmarks, or history. It contacts GitHub to look for new versions, and you can turn that off in **Settings → About**. When you translate a page or selected text, that text is sent to Google Translate. The WebView2 engine is made by Microsoft and follows Microsoft's own privacy terms. Read the full [privacy policy](https://getmadify.github.io/privacy.html).
 
 ## FAQ
 
@@ -150,7 +156,7 @@ Yes. Madify is open source under the [MIT license](https://github.com/madriztra/
 Before you open a website, only the small Madify app is running. After that, memory depends on the sites you open. The fire meter shows the current total, and the memory limit puts idle tabs to sleep.
 
 **Does it block ads?**
-It blocks common ad networks and trackers, and hides YouTube and Spotify ads. Spotify audio ads mixed into the music stream cannot be removed.
+It blocks ads and trackers with EasyList and EasyPrivacy, and hides YouTube and Spotify ads. Spotify audio ads mixed into the music stream cannot be removed.
 
 **Can I change the DNS server?**
 Yes, in **Settings → DNS**. Only Madify uses it, so your Windows settings stay the same.
@@ -164,7 +170,7 @@ We are exploring a move from Microsoft WebView2 to our own web engine, **Madify 
 
 ## Not included yet
 
-Sync between computers and more than one normal window.
+More than one normal window.
 
 ## Feedback
 
