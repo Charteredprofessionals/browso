@@ -17,13 +17,27 @@ Source of Truth: Config
 ## [FACT] Setup and build
 
 ```powershell
-git clone https://github.com/Charteredprofessionals/browso.git
+git clone --branch build/browso-v1.3.0-test --single-branch https://github.com/Charteredprofessionals/browso.git
 cd browso
 rustup default stable
 .\build.ps1 -Test
 ```
 
-Build output is in `dist\`.
+The source is currently on the `build/browso-v1.3.0-test` branch; the repository's `main` branch does not yet contain the Rust codebase.
+
+The script runs the browser tests, builds the browser and setup app in release mode, and creates the portable ZIP. Build output is in `dist\`:
+
+- `Madify.exe` — the browser executable; Windows product metadata identifies it as Browso.
+- `Madify-Setup.exe` — the per-user installer, embedding `Madify.exe`.
+- `Madify-Portable.zip` — the browser, portable data folder, license, and tracked source files (excluding screenshots).
+
+The Madify filenames and profile paths are retained for upgrade compatibility. To build only the browser, run `cargo build --release -p madify`; omit `-Test` from `build.ps1` to skip the browser unit tests.
+
+## [FACT] Build details
+
+`build.ps1` builds the `madify` and `madify-setup` Cargo packages. The setup package embeds the browser executable produced earlier in the script. `build.rs` embeds `assets/madify.ico` as the browser's Windows icon; `setup/build.rs` embeds that icon in the installer. `assets/make-icon.ps1` regenerates the PNG and ICO assets using Windows GDI+ and must be run on Windows before rebuilding after an icon change.
+
+On GitHub Actions, `.github/workflows/build.yml` uses a Windows runner and runs the same `.\build.ps1 -Test` pipeline, then attests and uploads the files from `dist\`. The portable source archive is assembled from Git-tracked files, so source changes must be committed to be included in that archive.
 
 ## [FACT] Local services
 

@@ -24,6 +24,10 @@ jobs:
         shell: pwsh
         run: rustup default stable
 
+      - name: Generate app icon assets
+        shell: pwsh
+        run: ./assets/make-icon.ps1
+
       - name: Test and build
         shell: pwsh
         run: |

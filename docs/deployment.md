@@ -11,9 +11,10 @@ Source of Truth: Config
 `.github/workflows/build.yml` runs on pushes to `build/**` test branches, tag pushes matching `v*`, or manual dispatch:
 1. Checkout.
 2. Install Rust stable.
-3. Run `build.ps1 -Test`.
-4. Generate GitHub build attestations for installer, portable ZIP, and executable.
-5. Upload artifacts named `browso`.
+3. Generate the app icon assets with `assets/make-icon.ps1`.
+4. Run `build.ps1 -Test`.
+5. Generate GitHub build attestations for installer, portable ZIP, and executable.
+6. Upload artifacts named `browso`.
 
 ## [FACT] Promotion
 

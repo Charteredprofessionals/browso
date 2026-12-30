@@ -1,12 +1,12 @@
 <!--
 Last Verified Date: 2026-12-30
-Source baseline: 6a484e8; root repository HEAD: b59265e
-Source of Truth: Current imported code is in the root worktree and remains uncommitted.
+Code branch commit: da28a0d
+Source of Truth: Code is on build/browso-v1.3.0-test; icon and documentation edits are local and uncommitted.
 -->
 
 # Documentation Index
 
-The Browso v1 source tree is now at the repository root. The clean Madify source baseline is preserved on the local `archive/madify-source-v1.2.3` Git branch; the former source checkout remains untouched as a backup.
+The Browso v1 source tree is at the repository root on `build/browso-v1.3.0-test`; the repository's `main` branch does not yet contain the Rust codebase. The clean Madify source baseline is preserved on the local `archive/madify-source-v1.2.3` Git branch; the former source checkout remains untouched as a backup.
 
 | Category | Document | Read this when... | Source of Truth | Verified |
 |---|---|---|---|---|
