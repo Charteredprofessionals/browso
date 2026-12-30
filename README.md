@@ -21,7 +21,7 @@
 
 **Browso is a free, lightweight web browser and media player for Windows 10 and Windows 11.** Browso v1 is version 1.3.0. It has 12 color themes, encrypted DNS, ad and tracker blocking, download controls, local audio/video playback, and private tabs that close themselves.
 
-The app's internal installer/executable and profile paths keep their Madify names so existing installations and user data remain compatible.
+Download the Browso-branded `Browso-Setup.exe`. The same installer is also published as `Madify-Setup.exe` for existing auto-updaters; the installed browser executable and profile paths keep their Madify names so upgrades preserve user data.
 
 **Browso v1.3.0 is not released yet.** The Windows build, player/download smoke tests, and Madify upgrade checks must pass before publishing a Browso installer.
 
@@ -86,7 +86,7 @@ The whole app, from tabs to settings, is native Rust, about 3.6 MB. Nearly half 
 
 ## Install
 
-1. After Browso v1.3.0 is released, download **Madify-Setup.exe** (the legacy installer filename) from the [releases page](https://github.com/Charteredprofessionals/browso/releases).
+1. After Browso v1.3.0 is released, download **Browso-Setup.exe** from the [releases page](https://github.com/Charteredprofessionals/browso/releases).
 2. Open it and choose **Install now**. No administrator rights are needed.
 3. If the previous Madify version is installed, the installer finds it and offers to update it.
 
@@ -95,7 +95,7 @@ Browso is not code-signed yet, so Windows SmartScreen may show a warning. Compar
 Microsoft reviewed the 1.2.1 installer and decided it is not malware. Since 1.2.1 the release files are built in public by GitHub Actions, so you can check that your download comes from the source code with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify Madify-Setup.exe --repo Charteredprofessionals/browso
+gh attestation verify Browso-Setup.exe --repo Charteredprofessionals/browso
 ```
 
 ### Portable version
@@ -107,8 +107,8 @@ After a Browso release is published, download **Madify-Portable.zip** (the legac
 Version 1.0.1 and later can install without a window:
 
 ```powershell
-$f = "$env:TEMP\Madify-Setup.exe"
-Invoke-WebRequest https://github.com/Charteredprofessionals/browso/releases/latest/download/Madify-Setup.exe -OutFile $f
+$f = "$env:TEMP\Browso-Setup.exe"
+Invoke-WebRequest https://github.com/Charteredprofessionals/browso/releases/latest/download/Browso-Setup.exe -OutFile $f
 Get-FileHash $f
 Start-Process $f --silent -Wait
 ```

@@ -23,13 +23,14 @@ The repository has no explicit staging environment or promotion gates. Test bran
 ## [FACT] Artifacts
 
 - `Madify.exe`
+- `Browso-Setup.exe` — branded direct download.
 - `Madify-Setup.exe`
 - `Madify-Portable.zip`
 
 ## [INFERRED] Browso v1 compatibility
 
 - The first Browso-branded package is planned as version `1.3.0`, preserving monotonic upgrades from Madify `1.2.3`.
-- Release artifact filenames and installation/profile paths remain Madify-named for update compatibility; Windows product metadata and visible branding use Browso.
+- The identical `Madify-Setup.exe` alias remains because existing updaters require that asset name. The installed browser executable and profile paths remain Madify-named; the setup executable's product metadata and direct-download filename use Browso.
 - Do not publish until the Windows build, installer upgrade, notification registration, and SHA-256 update flow pass.
 
 ## [FACT] Database migrations

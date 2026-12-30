@@ -13,7 +13,7 @@
   &nbsp;·&nbsp; <a href="#contributing">Contributing</a>
 </p>
 
-Browso is a free, lightweight web browser for Windows. The whole app — window, tabs, menus, settings, home page — is native Rust. Web pages and selected local media are rendered by Microsoft's WebView2 (Chromium), which Windows 11 already includes. The first Browso build is version 1.3.0; the installer and executable retain their Madify filenames and data paths for upgrade compatibility.
+Browso is a free, lightweight web browser for Windows. The whole app — window, tabs, menus, settings, home page — is native Rust. Web pages and selected local media are rendered by Microsoft's WebView2 (Chromium), which Windows 11 already includes. The first Browso build is version 1.3.0. Users download `Browso-Setup.exe`; the identical `Madify-Setup.exe` alias remains for existing auto-updaters, and the installed browser executable and data paths keep their Madify names for upgrade compatibility.
 
 This repository holds the source, releases, and documentation. Report issues in [madriztra/Madify](https://github.com/madriztra/Madify/issues).
 
@@ -31,7 +31,7 @@ You need [Rust](https://rustup.rs/) with the MSVC toolchain on 64-bit Windows.
 .\build.ps1 -Test
 ```
 
-This runs the tests and writes `Madify.exe`, `Madify-Setup.exe`, and `Madify-Portable.zip` to `dist\`. These legacy artifact names preserve existing update paths. Drop `-Test` to skip the tests. The portable zip also contains this source code, in `Madify\source`, without the screenshots; `build.ps1` works from there too. To build just the browser binary:
+This runs the tests and writes `Madify.exe`, `Browso-Setup.exe`, `Madify-Setup.exe`, and `Madify-Portable.zip` to `dist\`. The two installer files are identical; the legacy name preserves existing update paths. Drop `-Test` to skip the tests. The portable zip also contains this source code, in `Madify\source`, without the screenshots; `build.ps1` works from there too. To build just the browser binary:
 
 ```powershell
 cargo build --release -p madify

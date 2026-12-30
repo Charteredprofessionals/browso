@@ -10,7 +10,7 @@ Source of Truth: Human
 
 ```powershell
 .\build.ps1 -Test
-gh attestation verify Madify-Setup.exe --repo Charteredprofessionals/browso
+gh attestation verify Browso-Setup.exe --repo Charteredprofessionals/browso
 ```
 
 ## [FACT] Restart worker

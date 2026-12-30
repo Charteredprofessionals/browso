@@ -28,10 +28,11 @@ The source is currently on the `build/browso-v1.3.0-test` branch; the repository
 The script runs the browser tests, builds the browser and setup app in release mode, and creates the portable ZIP. Build output is in `dist\`:
 
 - `Madify.exe` — the browser executable; Windows product metadata identifies it as Browso.
-- `Madify-Setup.exe` — the per-user installer, embedding `Madify.exe`.
+- `Browso-Setup.exe` — the Browso-branded per-user installer, embedding `Madify.exe`.
+- `Madify-Setup.exe` — identical compatibility alias required by existing in-app updaters.
 - `Madify-Portable.zip` — the browser, portable data folder, license, and tracked source files (excluding screenshots).
 
-The Madify filenames and profile paths are retained for upgrade compatibility. To build only the browser, run `cargo build --release -p madify`; omit `-Test` from `build.ps1` to skip the browser unit tests.
+The installed browser filename and profile paths remain Madify-named for upgrade compatibility. To build only the browser, run `cargo build --release -p madify`; omit `-Test` from `build.ps1` to skip the browser unit tests.
 
 ## [FACT] Build details
 

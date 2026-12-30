@@ -41,8 +41,8 @@ Known consumer: `src/google.rs`.
 
 ## [FACT] GitHub update contract
 
-`GET https://api.github.com/repos/madriztra/Madify/releases/latest`
+`GET https://api.github.com/repos/Charteredprofessionals/browso/releases/latest`
 
-Required fields: `tag_name`, `assets[].name == Madify-Setup.exe`, `assets[].browser_download_url`, `assets[].digest == sha256:<hex>`.
+Required fields: `tag_name`, `assets[].name == Madify-Setup.exe`, `assets[].browser_download_url`, `assets[].digest == sha256:<hex>`. Releases may also publish the same bytes as `Browso-Setup.exe` for direct user downloads; the legacy asset must remain available for existing installed updaters.
 
-Download must start from `https://github.com/madriztra/Madify/releases/download/` and match the release digest.
+The in-app updater requires the `Madify-Setup.exe` compatibility asset and downloads it from `https://github.com/Charteredprofessionals/browso/releases/download/`. It verifies the asset's SHA-256 digest before writing the installer.

@@ -1,4 +1,4 @@
-# Builds Madify.exe, Madify-Setup.exe, and Madify-Portable.zip into dist\.  Usage: .\build.ps1 [-Test]
+# Builds Madify.exe, Browso-Setup.exe, Madify-Setup.exe, and Madify-Portable.zip into dist\.  Usage: .\build.ps1 [-Test]
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -16,6 +16,11 @@ Copy-Item "$target\release\madify.exe" dist\Madify.exe -Force
 # The installer embeds dist\Madify.exe, so it is built second.
 Invoke-Cargo build --release -p madify-setup
 Copy-Item "$target\release\madify-setup.exe" dist\Madify-Setup.exe -Force
+# Publish a Browso-named download while keeping the legacy filename required by existing auto-updaters.
+Copy-Item dist\Madify-Setup.exe dist\Browso-Setup.exe -Force
+if ((Get-FileHash dist\Browso-Setup.exe).Hash -ne (Get-FileHash dist\Madify-Setup.exe).Hash) {
+    throw 'Browso-Setup.exe does not match the legacy update installer'
+}
 # Portable: Madify keeps everything in a "data" folder when one sits next to Madify.exe.
 $portable = "$target\portable\Madify"
 if (Test-Path "$target\portable") { Remove-Item "$target\portable" -Recurse -Force }

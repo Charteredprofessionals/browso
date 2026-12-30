@@ -63,7 +63,7 @@ Nama berkas installer, executable, dan folder data tetap memakai nama Madify aga
 
 ## Pasang
 
-1. Setelah Browso v1.3.0 dirilis, unduh **Madify-Setup.exe** (nama berkas lama) dari [halaman rilis](https://github.com/Charteredprofessionals/browso/releases).
+1. Setelah Browso v1.3.0 dirilis, unduh **Browso-Setup.exe** dari [halaman rilis](https://github.com/Charteredprofessionals/browso/releases). Alias identik `Madify-Setup.exe` tetap tersedia untuk pembaruan otomatis versi lama.
 2. Buka, pilih **Indonesia**, lalu **Pasang sekarang**. Tidak perlu hak administrator.
 3. Kalau Madify sudah terpasang, installer akan mendeteksinya dan menawarkan pembaruan.
 
@@ -72,7 +72,7 @@ Browso belum punya tanda tangan digital, jadi Windows SmartScreen bisa memunculk
 Microsoft sudah memeriksa installer 1.2.1 dan memutuskan berkas itu bukan malware. Sejak 1.2.1 berkas rilis dibangun secara terbuka oleh GitHub Actions, jadi asalnya bisa dicek dengan [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify Madify-Setup.exe --repo Charteredprofessionals/browso
+gh attestation verify Browso-Setup.exe --repo Charteredprofessionals/browso
 ```
 
 ### Versi portable
@@ -84,8 +84,8 @@ Setelah rilis Browso diterbitkan, unduh **Madify-Portable.zip** (nama arsip lama
 Versi 1.0.1 ke atas bisa dipasang tanpa jendela:
 
 ```powershell
-$f = "$env:TEMP\Madify-Setup.exe"
-Invoke-WebRequest https://github.com/Charteredprofessionals/browso/releases/latest/download/Madify-Setup.exe -OutFile $f
+$f = "$env:TEMP\Browso-Setup.exe"
+Invoke-WebRequest https://github.com/Charteredprofessionals/browso/releases/latest/download/Browso-Setup.exe -OutFile $f
 Get-FileHash $f
 Start-Process $f --silent -Wait
 ```

@@ -4,7 +4,7 @@
 
 **New**
 
-- Browso branding in the browser, installer, Windows metadata, and current documentation. Madify-named executable, installer, and profile paths remain for upgrade compatibility.
+- Browso branding in the browser and installer. `Browso-Setup.exe` is the download name; the identical `Madify-Setup.exe` alias and Madify executable/profile paths remain for existing upgrades.
 - Open local audio and video files with `Ctrl+O`; WebView2 supplies the playback controls and available codecs.
 - Pause, resume, or cancel all active downloads from the downloads page.
 

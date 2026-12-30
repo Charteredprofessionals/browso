@@ -1,7 +1,7 @@
 name: Build
 
 # Builds Browso from this repository and attests the result:
-# gh attestation verify Madify-Setup.exe --repo Charteredprofessionals/browso
+# gh attestation verify Browso-Setup.exe --repo Charteredprofessionals/browso
 
 on:
   push:
@@ -39,6 +39,7 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
+            dist/Browso-Setup.exe
             dist/Madify-Setup.exe
             dist/Madify-Portable.zip
             dist/Madify.exe
