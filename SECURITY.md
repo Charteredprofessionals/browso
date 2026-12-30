@@ -1,6 +1,6 @@
 # Security
 
-Please do not report security problems in a public issue. Use [private vulnerability reporting](https://github.com/madriztra/Madify/security/advisories/new) instead, and include the steps to repeat the problem and your Madify version (**Settings → About**).
+Please do not report security problems in a public issue. Use [private vulnerability reporting](https://github.com/madriztra/Madify/security/advisories/new) instead, and include the steps to reproduce the problem and your Browso version (**Settings → About**).
 
 Fixes are made for the latest release only.
 
