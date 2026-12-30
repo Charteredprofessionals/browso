@@ -1,19 +1,23 @@
-<p align="center"><img src="images/icon.png" width="128" alt="Ikon Madify"></p>
+<p align="center"><img src="images/icon.png" width="128" alt="Ikon Browso"></p>
 
-<h1 align="center">Madify</h1>
+<h1 align="center">Browso</h1>
 
-<p align="center"><b>Browser ringan untuk Windows 10 dan 11, ditulis dengan Rust.</b></p>
+<p align="center"><b>Browso v1 — browser sekaligus pemutar media untuk Windows 10 dan 11, ditulis dengan Rust.</b></p>
 
 <p align="center">
-  <a href="https://github.com/madriztra/Madify/releases/latest/download/Madify-Setup.exe"><b>Unduh untuk Windows</b></a>
+  <a href="https://github.com/Charteredprofessionals/browso/releases"><b>Rilis</b></a>
   &nbsp;·&nbsp; <a href="https://getmadify.github.io/">Website</a>
   &nbsp;·&nbsp; <a href="https://getmadify.github.io/guide.html">Panduan</a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
 
-![Madify, browser ringan untuk Windows, dengan gunung api di beranda](images/home.png)
+![Browso, browser ringan untuk Windows, dengan gunung api di beranda](images/home.png)
 
-**Madify adalah browser gratis dan ringan untuk Windows 10 dan Windows 11.** Ada 12 tema warna, DNS terenkripsi, pemblokir iklan dan pelacak, pengelola unduhan, dan tab privat yang menutup sendiri.
+**Browso adalah browser sekaligus pemutar media gratis dan ringan untuk Windows 10 dan Windows 11.** Browso v1 menggunakan versi 1.3.0. Ada 12 tema warna, DNS terenkripsi, pemblokir iklan dan pelacak, kontrol unduhan, pemutaran audio/video lokal, dan tab privat yang menutup sendiri.
+
+Nama berkas installer, executable, dan folder data tetap memakai nama Madify agar instalasi dan data lama tetap kompatibel.
+
+**Browso v1.3.0 belum dirilis.** Build Windows, pengujian pemutar dan unduhan, serta pemeriksaan pembaruan dari Madify harus lulus sebelum installer Browso diterbitkan.
 
 ## Dibangun dengan
 
@@ -36,6 +40,8 @@
 
 - 12 tema, 6 wallpaper bawaan atau gambar sendiri, mode gelap, dan mode terang yang lembut
 - Unduhan dengan kecepatan asli, sisa waktu, jeda, lanjutkan, dan folder pilihan sendiri
+- Jeda, lanjutkan, atau batalkan semua unduhan aktif sekaligus
+- Pemutar audio/video lokal (`Ctrl+O`) dan URL media langsung, memakai kontrol bawaan WebView2 dan codec Windows
 - Unduh media untuk berkas video dan audio langsung serta HLS (bukan YouTube atau media ber-DRM)
 - DNS terenkripsi: Google, Cloudflare, Quad9, AdGuard, OpenDNS, CleanBrowsing, atau server sendiri
 - Pemblokir iklan dan pelacak dari [EasyList dan EasyPrivacy](https://easylist.to/), plus iklan YouTube dan Spotify. Tab pop-up dan halaman penipuan yang dikenal juga dicegah
@@ -53,25 +59,25 @@
 - Bahasa Indonesia, English, Español, 中文, العربية (tampilan kanan ke kiri), Tiếng Việt, dan Русский
 - Bookmark, riwayat, jendela privat, zoom, cetak, cari di halaman, dan pemulihan sesi
 
-![Pengaturan tema Madify](images/themes.png)
+![Pengaturan tema Browso](images/themes.png)
 
 ## Pasang
 
-1. Unduh **Madify-Setup.exe** dari [rilis terbaru](https://github.com/madriztra/Madify/releases/latest).
+1. Setelah Browso v1.3.0 dirilis, unduh **Madify-Setup.exe** (nama berkas lama) dari [halaman rilis](https://github.com/Charteredprofessionals/browso/releases).
 2. Buka, pilih **Indonesia**, lalu **Pasang sekarang**. Tidak perlu hak administrator.
 3. Kalau Madify sudah terpasang, installer akan mendeteksinya dan menawarkan pembaruan.
 
-Madify belum punya tanda tangan digital, jadi Windows SmartScreen bisa memunculkan peringatan. Cocokkan SHA-256 berkasnya dengan halaman rilis sebelum memilih **More info → Run anyway**.
+Browso belum punya tanda tangan digital, jadi Windows SmartScreen bisa memunculkan peringatan. Cocokkan SHA-256 berkasnya dengan halaman rilis sebelum memilih **More info → Run anyway**.
 
 Microsoft sudah memeriksa installer 1.2.1 dan memutuskan berkas itu bukan malware. Sejak 1.2.1 berkas rilis dibangun secara terbuka oleh GitHub Actions, jadi asalnya bisa dicek dengan [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify Madify-Setup.exe --repo madriztra/Madify-Source
+gh attestation verify Madify-Setup.exe --repo Charteredprofessionals/browso
 ```
 
 ### Versi portable
 
-Unduh **Madify-Portable.zip** dari [rilis terbaru](https://github.com/madriztra/Madify/releases/latest), ekstrak, lalu jalankan `Madify.exe`. Datamu tersimpan di folder `data` di sebelahnya.
+Setelah rilis Browso diterbitkan, unduh **Madify-Portable.zip** (nama arsip lama) dari [halaman rilis](https://github.com/Charteredprofessionals/browso/releases), ekstrak, lalu jalankan `Madify.exe`. Datamu tersimpan di folder `data` di sebelahnya.
 
 ### Pasang lewat PowerShell
 
@@ -79,18 +85,18 @@ Versi 1.0.1 ke atas bisa dipasang tanpa jendela:
 
 ```powershell
 $f = "$env:TEMP\Madify-Setup.exe"
-Invoke-WebRequest https://github.com/madriztra/Madify/releases/latest/download/Madify-Setup.exe -OutFile $f
+Invoke-WebRequest https://github.com/Charteredprofessionals/browso/releases/latest/download/Madify-Setup.exe -OutFile $f
 Get-FileHash $f
 Start-Process $f --silent -Wait
 ```
 
-`Get-FileHash` menampilkan SHA-256, supaya bisa kamu cocokkan dengan halaman rilis. Perintah yang sama juga dipakai untuk memperbarui. Tutup Madify dulu.
+`Get-FileHash` menampilkan SHA-256, supaya bisa kamu cocokkan dengan halaman rilis. Perintah yang sama juga dipakai untuk memperbarui. Tutup Browso dulu.
 
 **Kebutuhan:** Windows 10 atau 11 (64-bit) dan [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), yang sudah ada di Windows 11.
 
-## Segera hadir: Madify Engine
+## Segera hadir: Browso Engine
 
-Kami sedang menjajaki perpindahan dari Microsoft WebView2 ke mesin web buatan sendiri, **Madify Engine**, di pembaruan mendatang. Masih tahap awal dan belum ada tanggal rilisnya.
+Kami sedang menjajaki perpindahan dari Microsoft WebView2 ke mesin web buatan sendiri, **Browso Engine**, di pembaruan mendatang. Masih tahap awal dan belum ada tanggal rilisnya.
 
 ## Linux dan macOS
 
@@ -98,12 +104,12 @@ Belum tersedia. Versi [Linux](https://github.com/madriztra/Madify/issues/1) dire
 
 ## Privasi
 
-Bookmark, riwayat, dan pengaturan tetap di komputermu, kecuali kamu menyalakan sinkron, yang menyimpan salinannya di Google Drive milikmu. Madify tidak mengumpulkan data pemakaian. Satu-satunya server Madify hanya mengurus login Google dan sinkron, dan tidak menerima kata sandi, bookmark, atau riwayatmu. Saat kamu menerjemahkan halaman atau teks pilihan, teksnya dikirim ke Google Translate. Baca [kebijakan privasi](https://getmadify.github.io/privacy.html).
+Bookmark, riwayat, dan pengaturan tetap di komputermu, kecuali kamu menyalakan sinkron, yang menyimpan salinannya di Google Drive milikmu. Browso tidak mengumpulkan data pemakaian. Server login Google dan sinkron tidak menerima kata sandi, bookmark, atau riwayatmu. Saat kamu menerjemahkan halaman atau teks pilihan, teksnya dikirim ke Google Translate. Baca [kebijakan privasi](https://getmadify.github.io/privacy.html).
 
 ## Masukan
 
-Ada masalah atau ide? [Buat issue](https://github.com/madriztra/Madify/issues/new/choose), boleh dalam bahasa Indonesia. Mau bantu kodenya? Madify kini open source di [madriztra/Madify-Source](https://github.com/madriztra/Madify-Source) — lihat [cara berkontribusi](CONTRIBUTING.md).
+Ada masalah atau ide? [Buat issue](https://github.com/madriztra/Madify/issues/new/choose), boleh dalam bahasa Indonesia. Mau bantu kodenya? Kode sumber Browso ada di repositori ini — lihat [panduan build](README.developer.md) dan [cara berkontribusi](CONTRIBUTING.md).
 
 ---
 
-© 2026 madriztra. Madify open source di bawah [lisensi MIT](https://github.com/madriztra/Madify-Source/blob/main/LICENSE); kode sumbernya ada di [madriztra/Madify-Source](https://github.com/madriztra/Madify-Source). Repo ini berisi rilis, dokumentasi, dan pelacak issue.
+© 2026 madriztra. Browso open source di bawah [lisensi MIT](LICENSE); kode sumber, rilis, dan dokumentasinya ada di repositori ini. Laporkan issue di [madriztra/Madify](https://github.com/madriztra/Madify/issues).

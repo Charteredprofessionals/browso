@@ -1,5 +1,18 @@
 # Changelog
 
+## Browso v1.3.0 (unreleased)
+
+**New**
+
+- Browso branding in the browser, installer, Windows metadata, and current documentation. Madify-named executable, installer, and profile paths remain for upgrade compatibility.
+- Open local audio and video files with `Ctrl+O`; WebView2 supplies the playback controls and available codecs.
+- Pause, resume, or cancel all active downloads from the downloads page.
+
+**Verification pending**
+
+- Windows build and player-format smoke tests.
+- Upgrade from Madify 1.2.3, including installer, update digest, notification, and profile-path checks.
+
 ## 1.2.3 (2026-12-27)
 
 **New**

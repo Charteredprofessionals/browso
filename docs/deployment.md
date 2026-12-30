@@ -1,0 +1,46 @@
+<!--
+Last Verified Date: 2026-12-30
+Commit SHA: 6a484e8
+Source of Truth: Config
+-->
+
+# Deployment
+
+## [FACT] CI/CD
+
+`.github/workflows/build.yml` runs on pushes to `build/**` test branches, tag pushes matching `v*`, or manual dispatch:
+1. Checkout.
+2. Install Rust stable.
+3. Run `build.ps1 -Test`.
+4. Generate GitHub build attestations for installer, portable ZIP, and executable.
+5. Upload artifacts named `browso`.
+
+## [FACT] Promotion
+
+The repository has no explicit staging environment or promotion gates. Test branches under `build/` upload workflow artifacts without creating a GitHub Release. Tagging `v*` starts a tagged build; publishing remains a separate action.
+
+## [FACT] Artifacts
+
+- `Madify.exe`
+- `Madify-Setup.exe`
+- `Madify-Portable.zip`
+
+## [INFERRED] Browso v1 compatibility
+
+- The first Browso-branded package is planned as version `1.3.0`, preserving monotonic upgrades from Madify `1.2.3`.
+- Release artifact filenames and installation/profile paths remain Madify-named for update compatibility; Windows product metadata and visible branding use Browso.
+- Do not publish until the Windows build, installer upgrade, notification registration, and SHA-256 update flow pass.
+
+## [FACT] Database migrations
+
+No database migration framework is used. JSON compatibility is handled in `store::load/save` and `serde(default)`.
+
+## [FACT] Rollback
+
+- Keep the previous installer/portable ZIP.
+- Reinstall or replace the executable with the prior signed/attested artifact.
+- Do not remove profile data unless rollback is intentionally destructive.
+
+## [UNKNOWN] Release hosting
+
+Environment promotion, infrastructure owners, release signing policy, and Cloudflare deployment automation are not documented.
